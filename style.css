@@ -11,10 +11,18 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
+  min-height: 100dvh;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   font-size: 13px;
   color: #1a1a1a;
   background: #f0f0f0;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* Header */
@@ -88,7 +96,8 @@ body {
 /* Main */
 .app-main {
   padding: 10px 12px;
-  height: calc(100% - 42px);
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -724,13 +733,141 @@ body {
 }
 
 @media (max-width: 720px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 8px 10px;
+  }
+
+  .app-header-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .app-title {
+    font-size: 14px;
+  }
+
+  .app-nav {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .nav-btn {
+    flex: 1;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .save-indicator {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  .app-main {
+    padding: 8px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-actions {
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 36px;
+    font-size: 16px; /* cegah auto-zoom iOS */
+  }
+
+  .btn {
+    min-height: 36px;
+    padding: 8px 12px;
+  }
+
+  .filter-bar {
+    gap: 6px;
+  }
+
+  .filter-bar label {
+    flex: 1 1 140px;
+    white-space: normal;
+  }
+
+  .filter-bar input,
+  .filter-bar select {
+    min-height: 32px;
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .filter-bar .filter-reset {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .dashboard-layout {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .dashboard-notes-panel {
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 180px;
+  }
+
+  .dashboard-notes {
+    min-height: 140px;
+    font-size: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
   .calc-layout {
     flex-direction: column;
   }
+
   .calc-form-panel,
   .calc-result-panel {
     flex: 1 1 auto;
     max-width: 100%;
     width: 100%;
+  }
+
+  .form-input,
+  .calc-applicant-item .calc-pct-input {
+    min-height: 36px;
+    font-size: 16px;
+  }
+
+  .cell-input,
+  .cell-select {
+    font-size: 16px;
+    min-height: 34px;
+  }
+
+  .modal-box {
+    min-width: 0;
+    width: calc(100% - 24px);
+    margin: 0 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
   }
 }
